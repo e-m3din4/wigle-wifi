@@ -58,19 +58,55 @@ pip3 install -r requirements.txt
 
 ## Usage
 
-- Open a terminal or command prompt in the directory where you extracted the files.
-- Run the command: 
-  
-  python3 Wigle-WiFi.py 
+### Interactive Mode
 
-- Choose option 1 to get the location of a Wi-Fi access point.
-- Enter the MAC address of the access point when prompted.
-- The tool will display the latitude and longitude of the access point's location.
+Open a terminal or command prompt in the directory where you extracted the files.
 
-### License
+Run the command:
+
+```bash
+python3 Wigle-WiFi.py
+```
+
+Choose option 1 to get the location of a WiFi access point.
+
+Enter the MAC/BSSID of the WiFi access point when prompted.
+
+The tool will display the latitude and longitude of the AP and a Google Maps URL for quick viewing.
+
+### Command-Line Mode
+
+You can also use the tool with command-line parameters for automation and scripting:
+
+```bash
+python3 Wigle-WiFi.py --mac <MAC_ADDRESS> --output <OUTPUT_FORMAT>
+```
+
+Parameters:
+- `--mac`: The MAC/BSSID of the WiFi access point (e.g., `AA:BB:CC:DD:EE:FF`)
+- `--output`: Output format(s), comma-separated. Available formats:
+  - `full-coordinate`: Display coordinates as `(latitude, longitude)`
+  - `latitude`: Display only the latitude value
+  - `longitude`: Display only the longitude value
+  - `google-maps`: Display Google Maps URL with coordinates
+
+Examples:
+
+Get Google Maps URL:
+```bash
+python3 Wigle-WiFi.py --mac AA:BB:CC:DD:EE:FF --output google-maps
+```
+
+Get latitude and longitude separately:
+```bash
+python3 Wigle-WiFi.py --mac AA:BB:CC:DD:EE:FF --output latitude,longitude
+```
+
+Get all available output formats:
+```bash
+python3 Wigle-WiFi.py --mac AA:BB:CC:DD:EE:FF --output full-coordinate,latitude,longitude,google-maps
+```
+
+## License
 
 This tool is licensed under the MIT license. See the LICENSE file for more information.
-
-### Acknowledgments
-
-This tool was created using the Wigle.net API and the trilateration algorithm developed by Thomas Pototschnig. Thanks to the developers of these tools for making this project possible.
